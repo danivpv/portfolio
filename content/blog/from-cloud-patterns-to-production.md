@@ -84,12 +84,6 @@ For engineers and tech leads building on AWS: do you believe structured cloud ce
 
 ---
 
-> Daniel Iván Parra Verde is an ML Engineer specializing in production AI agents, distributed systems, and ML platforms. He authored the CDK infrastructure and the runtime services for this project.
->
-> [GitHub](https://github.com/danivpv) · [LinkedIn](https://linkedin.com/in/danivpv)
-
----
-
 ### Appendix: Source Code & References
 
 - **Pinned Repository Tree (`commit 127c52b`)**: [github.com/danivpv/finops-agent/tree/127c52b](https://github.com/danivpv/finops-agent/tree/127c52b)

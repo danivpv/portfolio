@@ -117,12 +117,6 @@ Share your trade-offs in the comments below or reach out directly on [LinkedIn](
 
 ---
 
-*Daniel Ivan Parra Verde is an ML Engineer specializing in production AI agents, distributed systems, and ML platforms.*
-
-*[GitHub](https://github.com/danivpv) · [LinkedIn](https://linkedin.com/in/danivpv)*
-
----
-
 ### Appendix: Source Code & References
 
 The complete source code, CDK infrastructure, and commit-locked rationale behind every trade-off discussed in this post reside in the official repository:
