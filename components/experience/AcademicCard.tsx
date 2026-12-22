@@ -14,7 +14,7 @@ export default function AcademicCard({ inst, onSelect }: AcademicCardProps) {
 			type="button"
 			onClick={() => onSelect(inst)}
 			aria-label={`View curriculum for ${inst.institutionAcronym}`}
-			className="group relative w-64 sm:w-72 flex-shrink-0 flex flex-col items-center justify-center text-center p-6 sm:p-7 rounded-2xl bg-transparent hover:bg-accent-subtle border border-border-card hover:border-accent/40 transition-all duration-300 cursor-pointer focus:outline-none focus:border-accent group-hover:-translate-y-1 hover:shadow-[0_0_30px_-10px_rgba(52,211,153,0.2)]"
+			className="group relative w-64 sm:w-72 flex-shrink-0 flex flex-col items-center justify-center text-center p-6 sm:p-7 rounded-2xl bg-transparent hover:bg-accent-subtle border border-border-card hover:border-accent/40 transition-all duration-300 cursor-pointer focus:outline-none focus:border-accent group-hover:-translate-y-1 hover:shadow-glow"
 		>
 			{/* TOP: Large, centered raw logo that breathes without bounding boxes */}
 			<div className="relative w-full h-28 sm:h-32 mb-5 flex items-center justify-center">

@@ -20,7 +20,7 @@ function SubmitButton({ status }: { status: ContactFormState["status"] }) {
 		<button
 			type="submit"
 			disabled={isPending || isSuccess}
-			className="group w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent hover:bg-accent/80 text-bg-primary font-secondary text-xs font-semibold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg shadow-accent/20 hover:shadow-[0_0_30px_rgba(16,185,129,0.35)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+			className="group w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent hover:bg-accent/80 text-bg-primary font-secondary text-xs font-semibold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2.5 shadow-lg shadow-accent/20 hover:shadow-glow-strong hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
 		>
 			<span>{isPending ? "Sending..." : isSuccess ? "Sent" : "Send Message"}</span>
 			{!isPending && !isSuccess && (
@@ -67,7 +67,7 @@ export default function ContactForm() {
 					className="w-full bg-transparent border-b border-border-card py-2.5 font-secondary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
 				/>
 				{state.fieldErrors?.name && (
-					<p className="mt-1.5 font-secondary text-xs text-rose-400">{state.fieldErrors.name[0]}</p>
+					<p className="mt-1.5 font-secondary text-xs text-danger">{state.fieldErrors.name[0]}</p>
 				)}
 			</div>
 
@@ -88,9 +88,7 @@ export default function ContactForm() {
 					className="w-full bg-transparent border-b border-border-card py-2.5 font-secondary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
 				/>
 				{state.fieldErrors?.email && (
-					<p className="mt-1.5 font-secondary text-xs text-rose-400">
-						{state.fieldErrors.email[0]}
-					</p>
+					<p className="mt-1.5 font-secondary text-xs text-danger">{state.fieldErrors.email[0]}</p>
 				)}
 			</div>
 
@@ -111,7 +109,7 @@ export default function ContactForm() {
 					className="w-full bg-transparent border-b border-border-card py-2.5 font-secondary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors disabled:opacity-50 resize-none"
 				/>
 				{state.fieldErrors?.message && (
-					<p className="mt-1.5 font-secondary text-xs text-rose-400">
+					<p className="mt-1.5 font-secondary text-xs text-danger">
 						{state.fieldErrors.message[0]}
 					</p>
 				)}
@@ -122,7 +120,7 @@ export default function ContactForm() {
 					className={`p-4 rounded-lg text-xs sm:text-sm flex items-center gap-3 font-secondary ${
 						state.status === "success"
 							? "bg-accent-subtle text-accent border border-accent/20"
-							: "bg-rose-500/[0.08] text-rose-400 border border-rose-500/20"
+							: "bg-danger/[0.08] text-danger border border-danger/20"
 					}`}
 				>
 					{state.status === "success" && <LuCircleCheck className="w-4 h-4 shrink-0" />}

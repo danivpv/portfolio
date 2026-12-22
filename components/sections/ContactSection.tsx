@@ -63,7 +63,7 @@ export default function ContactSection() {
 										href={link.url}
 										target={link.url.startsWith("mailto:") ? "_self" : "_blank"}
 										rel="noopener noreferrer"
-										className="group flex items-center justify-between p-4 rounded-xl bg-bg-card hover:bg-accent-subtle border border-border-card hover:border-accent/40 hover:shadow-[0_0_25px_rgba(16,185,129,0.12)] hover:-translate-y-0.5 transition-all duration-300"
+										className="group flex items-center justify-between p-4 rounded-xl bg-bg-card hover:bg-accent-subtle border border-border-card hover:border-accent/40 hover:shadow-glow hover:-translate-y-0.5 transition-all duration-300"
 									>
 										<div className="flex items-center gap-3.5">
 											<div className="p-2 rounded-lg bg-bg-card text-text-secondary group-hover:text-accent transition-colors">

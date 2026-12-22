@@ -31,7 +31,7 @@ export default function ProjectsSection() {
 					{FEATURED_PROJECTS.map((proj: ProjectItem) => (
 						<div
 							key={proj.title}
-							className="group flex flex-col justify-between p-6 rounded-xl bg-bg-card border border-border-card hover:border-accent/40 hover:shadow-[0_0_35px_-5px_rgba(16,185,129,0.12)] hover:-translate-y-1 transition-all duration-300"
+							className="group flex flex-col justify-between p-6 rounded-xl bg-bg-card border border-border-card hover:border-accent/40 hover:shadow-glow hover:-translate-y-1 transition-all duration-300"
 						>
 							<div>
 								<span className="font-mono text-[11px] uppercase tracking-wider text-accent mb-2 block">
@@ -111,7 +111,7 @@ export default function ProjectsSection() {
 					{posts.map((post: BlogPost) => (
 						<article
 							key={post.slug}
-							className="group flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-bg-card border border-border-card hover:border-accent/40 hover:shadow-[0_0_35px_-5px_rgba(16,185,129,0.12)] hover:-translate-y-1 focus-within:ring-2 focus-within:ring-accent/50 transition-all duration-300"
+							className="group flex flex-col justify-between p-6 sm:p-7 rounded-xl bg-bg-card border border-border-card hover:border-accent/40 hover:shadow-glow hover:-translate-y-1 focus-within:ring-2 focus-within:ring-accent/50 transition-all duration-300"
 						>
 							<div>
 								<div className="flex flex-wrap items-center gap-3 font-mono text-xs text-text-muted uppercase tracking-wider mb-2.5">

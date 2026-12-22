@@ -13,7 +13,7 @@ export default function AcademicModal({ inst, onClose }: AcademicModalProps) {
 	if (!inst) return null;
 
 	return (
-		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/60 animate-fade-in">
+		<div className="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-bg-primary/70 animate-fade-in">
 			<div className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto rounded-2xl bg-bg-primary border border-border-card p-6 sm:p-8 shadow-2xl space-y-6">
 				<button
 					type="button"

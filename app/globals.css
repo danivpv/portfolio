@@ -27,6 +27,22 @@
 		--accent-subtle: #ecfdf5; /* Emerald-50: luminous mint hover/highlight tint */
 	}
 
+	/* Added tokens (not part of the original dark palette above) */
+	:root {
+		--danger: #be123c; /* Rose-700: form errors */
+		--glow-portrait: 0 0 50px rgba(5, 150, 105, 0.7), 0 0 100px rgba(16, 185, 129, 0.35);
+		--orb-1: rgba(4, 120, 87, 0.08);
+		--orb-2: rgba(13, 148, 136, 0.07);
+		--orb-3: rgba(4, 120, 87, 0.06);
+	}
+	.dark {
+		--danger: #fb7185; /* Rose-400 */
+		--glow-portrait: 0 0 50px -10px rgba(52, 211, 153, 0.35);
+		--orb-1: rgba(16, 185, 129, 0.06);
+		--orb-2: rgba(20, 184, 166, 0.06);
+		--orb-3: rgba(16, 185, 129, 0.05);
+	}
+
 	.dark {
 		/* DO NOT TOUCH THE EXISTING DARK MODE VARIABLES */
 		--bg-primary: #0a0d14;
@@ -49,6 +65,12 @@
 	--color-text-muted: var(--text-muted);
 	--color-accent: var(--accent);
 	--color-accent-subtle: var(--accent-subtle);
+	--color-danger: var(--danger);
+
+	/* Accent glows: shadow-glow for cards, shadow-glow-strong for buttons, shadow-glow-portrait for the hero */
+	--shadow-glow: 0 0 35px -5px color-mix(in srgb, var(--accent) 15%, transparent);
+	--shadow-glow-strong: 0 0 30px color-mix(in srgb, var(--accent) 30%, transparent);
+	--shadow-glow-portrait: var(--glow-portrait);
 
 	--font-primary: var(--font-primary-family);
 	--font-secondary: var(--font-secondary-family);
@@ -124,4 +146,82 @@ body {
 .animate-marquee-right-to-left:hover,
 .animate-marquee-right-to-left-slow:hover {
 	animation-play-state: paused;
+}
+
+/* Syntax highlighting for blog code blocks (Atom One Light / Atom One Dark).
+   Class-based instead of inline styles so it follows the .dark theme toggle. */
+:root {
+	--code-text: #383a42;
+	--code-comment: #a0a1a7;
+	--code-keyword: #a626a4;
+	--code-tag: #e45649;
+	--code-literal: #0184bb;
+	--code-string: #50a14f;
+	--code-builtin: #c18401;
+	--code-number: #986801;
+	--code-title: #4078f2;
+}
+.dark {
+	--code-text: #abb2bf;
+	--code-comment: #5c6370;
+	--code-keyword: #c678dd;
+	--code-tag: #e06c75;
+	--code-literal: #56b6c2;
+	--code-string: #98c379;
+	--code-builtin: #e6c07b;
+	--code-number: #d19a66;
+	--code-title: #61aeee;
+}
+.code-highlight {
+	color: var(--code-text);
+	overflow-x: auto;
+}
+.code-highlight .hljs-comment,
+.code-highlight .hljs-quote {
+	color: var(--code-comment);
+	font-style: italic;
+}
+.code-highlight .hljs-keyword,
+.code-highlight .hljs-doctag,
+.code-highlight .hljs-formula {
+	color: var(--code-keyword);
+}
+.code-highlight .hljs-section,
+.code-highlight .hljs-name,
+.code-highlight .hljs-selector-tag,
+.code-highlight .hljs-deletion,
+.code-highlight .hljs-subst {
+	color: var(--code-tag);
+}
+.code-highlight .hljs-literal {
+	color: var(--code-literal);
+}
+.code-highlight .hljs-string,
+.code-highlight .hljs-regexp,
+.code-highlight .hljs-addition,
+.code-highlight .hljs-attribute,
+.code-highlight .hljs-meta-string {
+	color: var(--code-string);
+}
+.code-highlight .hljs-attr,
+.code-highlight .hljs-variable,
+.code-highlight .hljs-template-variable,
+.code-highlight .hljs-type,
+.code-highlight .hljs-selector-class,
+.code-highlight .hljs-selector-attr,
+.code-highlight .hljs-selector-pseudo,
+.code-highlight .hljs-number {
+	color: var(--code-number);
+}
+.code-highlight .hljs-symbol,
+.code-highlight .hljs-bullet,
+.code-highlight .hljs-link,
+.code-highlight .hljs-meta,
+.code-highlight .hljs-selector-id,
+.code-highlight .hljs-title {
+	color: var(--code-title);
+}
+.code-highlight .hljs-built_in,
+.code-highlight .hljs-class .hljs-title {
+	color: var(--code-builtin);
 }

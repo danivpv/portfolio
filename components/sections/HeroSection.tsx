@@ -62,7 +62,7 @@ export default function HeroSection() {
 							href={HERO_DATA.ctaLink}
 							target={HERO_DATA.ctaLink.startsWith("http") ? "_blank" : undefined}
 							rel={HERO_DATA.ctaLink.startsWith("http") ? "noopener noreferrer" : undefined}
-							className="group inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg border border-accent/80 text-accent font-secondary text-xs sm:text-sm font-medium hover:bg-accent-subtle hover:border-accent hover:shadow-[0_0_30px_rgba(16,185,129,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 tracking-wide cursor-pointer"
+							className="group inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg border border-accent/80 text-accent font-secondary text-xs sm:text-sm font-medium hover:bg-accent-subtle hover:border-accent hover:shadow-glow-strong hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 tracking-wide cursor-pointer"
 						>
 							<span>{HERO_DATA.ctaText}</span>
 							<LuArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -80,7 +80,7 @@ export default function HeroSection() {
 				{/* Editorial Portrait Frame */}
 				<div className="lg:col-span-5 flex items-center justify-center lg:justify-center pt-0 sm:pt-8 lg:pt-0 shrink-0">
 					<div className="relative z-0 w-56 sm:w-68 md:w-80 lg:w-[340px] xl:w-[380px] 2xl:w-[420px] aspect-square lg:-translate-x-3 xl:-translate-x-5">
-						<div className="relative w-full h-full rounded-full overflow-hidden bg-bg-card border-2 border-accent shadow-[0_0_50px_rgba(5,150,105,0.7),0_0_100px_rgba(16,185,129,0.35)] dark:shadow-[0_0_50px_-10px_rgba(52,211,153,0.35)] select-none">
+						<div className="relative w-full h-full rounded-full overflow-hidden bg-bg-card border-2 border-accent shadow-glow-portrait select-none">
 							<Image
 								src="/hero_square_v2.jpg"
 								alt="Daniel Parra - Editorial Portrait"

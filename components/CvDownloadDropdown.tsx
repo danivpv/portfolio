@@ -48,7 +48,7 @@ export default function CvDownloadDropdown() {
 				aria-expanded={isOpen}
 				aria-haspopup="true"
 				aria-label="Download Curriculum Vitae Options"
-				className="group inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-lg bg-bg-card hover:bg-accent-subtle text-text-secondary hover:text-accent font-secondary text-xs font-semibold uppercase tracking-wider border border-border-card hover:border-accent/40 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] transition-colors duration-200 cursor-pointer select-none"
+				className="group inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-lg bg-bg-card hover:bg-accent-subtle text-text-secondary hover:text-accent font-secondary text-xs font-semibold uppercase tracking-wider border border-border-card hover:border-accent/40 hover:shadow-glow transition-colors duration-200 cursor-pointer select-none"
 			>
 				<LuDownload className="w-3.5 h-3.5 text-accent" />
 				<span>CV</span>
