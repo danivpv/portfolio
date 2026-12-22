@@ -54,6 +54,8 @@ export interface BlogPost {
 	summary: string;
 	content: string;
 	readTimeMinutes: number;
+	/** Intrinsic size of each self-hosted SVG the post embeds, keyed by src, to reserve its space. */
+	images: Record<string, { width: number; height: number }>;
 }
 
 export interface CertificationItem {

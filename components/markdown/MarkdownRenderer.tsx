@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @next/next/no-img-element -- diagrams are theme-adaptive SVGs; next/image would not improve them (see biome-ignore notes) */
 
 import { useEffect, useState } from "react";
 import { LuCheck, LuCopy } from "react-icons/lu";
@@ -94,8 +95,11 @@ const slugify = (text: any): string => {
 		.replace(/^-|-$/g, "");
 };
 
-function DiagramImage({ src, alt }: { src?: string; alt?: string }) {
+type ImageSize = { width: number; height: number };
+
+function DiagramImage({ src, alt, size }: { src?: string; alt?: string; size?: ImageSize }) {
 	const [open, setOpen] = useState(false);
+	const [loaded, setLoaded] = useState(false);
 
 	useEffect(() => {
 		if (!open) return;
@@ -119,8 +123,26 @@ function DiagramImage({ src, alt }: { src?: string; alt?: string }) {
 				onClick={() => setOpen(true)}
 				className="not-prose my-8 block w-full min-w-0 max-w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
 			>
-				{/* eslint-disable-next-line @next/next/no-img-element -- the file is a remote SVG; next/image does not add a fullscreen view */}
-				<img src={src} alt={alt ?? ""} className="my-0 h-auto w-full max-w-full" />
+				{/* Reserves the diagram's aspect ratio, with a pulsing skeleton until it loads, so nothing shifts */}
+				<span
+					className={`block w-full rounded-lg ${loaded ? "" : "animate-pulse bg-bg-card"}`}
+					style={size ? { aspectRatio: `${size.width} / ${size.height}` } : undefined}
+				>
+					{/* biome-ignore lint/performance/noImgElement: a theme-adaptive SVG; next/image would rasterize nothing and adds no fullscreen view */}
+					<img
+						src={src}
+						alt={alt ?? ""}
+						width={size?.width}
+						height={size?.height}
+						decoding="async"
+						onLoad={() => setLoaded(true)}
+						ref={(el) => {
+							// Already loaded before hydration: onLoad will not fire.
+							if (el?.complete) setLoaded(true);
+						}}
+						className="my-0 h-auto w-full max-w-full"
+					/>
+				</span>
 				<span className="mt-2 block font-mono text-xs tracking-wide text-accent">Full screen</span>
 			</button>
 			{open && (
@@ -130,7 +152,7 @@ function DiagramImage({ src, alt }: { src?: string; alt?: string }) {
 					onClick={() => setOpen(false)}
 					className="not-prose fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center border-0 bg-bg-primary p-0"
 				>
-					{/* eslint-disable-next-line @next/next/no-img-element -- sized to the viewport, not the file's pixel width */}
+					{/* biome-ignore lint/performance/noImgElement: sized to the viewport, not the file's pixel width */}
 					<img src={src} alt={alt ?? ""} className="h-dvh w-screen object-contain" />
 				</button>
 			)}
@@ -141,7 +163,6 @@ function DiagramImage({ src, alt }: { src?: string; alt?: string }) {
 const richMarkdownComponents = {
 	pre: ({ children }: any) => <>{children}</>,
 	code: CodeBlock as any,
-	img: DiagramImage,
 	h1: ({ children }: any) => (
 		<h1 className="font-primary text-3xl sm:text-4xl lg:text-5xl font-normal text-text-primary mt-12 mb-6 tracking-wide leading-[1.2]">
 			{children}
@@ -176,10 +197,21 @@ const richMarkdownComponents = {
 	),
 };
 
-export default function MarkdownRenderer({ content }: { content: string }) {
+export default function MarkdownRenderer({
+	content,
+	images = {},
+}: {
+	content: string;
+	images?: Record<string, ImageSize>;
+}) {
+	const components = {
+		...richMarkdownComponents,
+		img: (props: any) => <DiagramImage {...props} size={images[props.src]} />,
+	};
+
 	return (
 		<div className="prose dark:prose-invert max-w-none prose-p:font-secondary prose-p:text-text-secondary prose-p:leading-relaxed prose-headings:font-primary prose-a:text-accent prose-a:underline-offset-4 prose-li:text-text-secondary prose-strong:text-text-primary prose-blockquote:border-accent prose-blockquote:bg-accent-subtle prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-hr:border-border-card">
-			<ReactMarkdown remarkPlugins={[remarkGfm]} components={richMarkdownComponents as any}>
+			<ReactMarkdown remarkPlugins={[remarkGfm]} components={components as any}>
 				{content}
 			</ReactMarkdown>
 		</div>

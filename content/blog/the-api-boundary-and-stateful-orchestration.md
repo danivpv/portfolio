@@ -7,7 +7,7 @@ title: "The API Boundary: Enterprise Networking and Stateful ML Orchestration"
 tags: [fastapi, aws, postgres, cdk, python]
 date: 2026-08-05
 summary: "Scaling an ML platform from a single model to a multi-model catalog requires a relational database to manage state and an API boundary to enforce communication. Here is how I built the CQRS API and network isolation layer to scale from scripts to systems."
-cover_image:
+cover_image: /blog/the-api-boundary-and-stateful-orchestration/cover.png
 ---
 
 # The API Boundary: Enterprise Networking and Stateful ML Orchestration
@@ -28,7 +28,7 @@ The moment you introduce a second model, that pattern collapses. A collection of
 
 To orchestrate multiple models, I introduced a catalog database behind a FastAPI application, completely isolating the data plane and the Fargate compute from the public internet.
 
-![ML platform API behind a public load balancer and private subnets](https://raw.githubusercontent.com/danivpv/ml-platform/d9407705a221dfc89e3c00a1c4ca86368e45a5a1/docs/ml-platform-api-boundary.drawio.svg)
+![ML platform API behind a public load balancer and private subnets](/blog/the-api-boundary-and-stateful-orchestration/architecture.svg)
 
 Before jumping into implementation details, we need to examine how the platform's networking is structured to guarantee security and isolation. The architecture is defined by three distinct traffic flows:
 

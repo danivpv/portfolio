@@ -3,6 +3,19 @@ import path from "node:path";
 import matter from "gray-matter";
 import type { BlogPost } from "./types";
 
+// Reads width/height from the root <svg> of each self-hosted diagram (/blog/<slug>/*.svg) a post embeds.
+function readImageSizes(content: string): BlogPost["images"] {
+	const sizes: BlogPost["images"] = {};
+	for (const [, src] of content.matchAll(/!\[[^\]]*\]\((\/blog\/[^)\s]+\.svg)\)/g)) {
+		const file = path.join(process.cwd(), "public", src);
+		if (!fs.existsSync(file)) continue;
+		const head = fs.readFileSync(file, "utf-8").slice(0, 2000);
+		const match = /<svg[^>]*\swidth="(\d+)(?:px)?"[^>]*\sheight="(\d+)(?:px)?"/.exec(head);
+		if (match) sizes[src] = { width: Number(match[1]), height: Number(match[2]) };
+	}
+	return sizes;
+}
+
 export function getBlogPosts(): BlogPost[] {
 	const contentDir = path.join(process.cwd(), "content", "blog");
 	let files: string[] = [];
@@ -57,6 +70,7 @@ export function getBlogPosts(): BlogPost[] {
 				summary: data.summary || "",
 				readTimeMinutes,
 				content,
+				images: readImageSizes(content),
 			},
 		];
 	});

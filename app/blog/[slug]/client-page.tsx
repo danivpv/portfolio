@@ -53,7 +53,10 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
 						</header>
 
 						<main className="relative z-10">
-							<MarkdownRenderer content={post.content.replace(/^\s*#\s+[^\n]+(?:\r?\n)+/, "")} />
+							<MarkdownRenderer
+								content={post.content.replace(/^\s*#\s+[^\n]+(?:\r?\n)+/, "")}
+								images={post.images}
+							/>
 							<PostFooter />
 						</main>
 					</div>

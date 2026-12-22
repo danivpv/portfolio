@@ -37,6 +37,7 @@ export async function generateMetadata(
 			title: post.title,
 			description: post.summary,
 			creator: "@danivpv",
+			...(post.cover_image && { images: [post.cover_image] }),
 		},
 	};
 }

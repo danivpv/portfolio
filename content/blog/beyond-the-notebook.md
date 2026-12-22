@@ -7,7 +7,7 @@ title: "Beyond the Notebook: The Operational Reality of an Enterprise ML Platfor
 tags: [mlops, aws, mlflow, feast, python]
 date: 2026-07-18
 summary: "Data scientists solve the last-mile problem. ML engineers build the road. Here is what the ML platform engineer's piece actually looks like when built from scratch, grounded in 27 architectural decisions and hard-earned production lessons."
-cover_image:
+cover_image: /blog/beyond-the-notebook/cover.png
 ---
 
 # Beyond the Notebook: The Operational Reality of an Enterprise ML Platform
@@ -30,7 +30,7 @@ I wanted to build these systems from scratch. Not to compete with SageMaker, but
 
 ## The Platform: 4 Subsystems, 1 Operational Goal
 
-![ML platform stateful data plane and stateless control plane](https://raw.githubusercontent.com/danivpv/ml-platform/d9407705a221dfc89e3c00a1c4ca86368e45a5a1/docs/ml-platform-beyond-the-notebook.drawio.svg)
+![ML platform stateful data plane and stateless control plane](/blog/beyond-the-notebook/architecture.svg)
 
 The platform is organized into a **stateful data plane** (S3, DynamoDB, RDS) and a **stateless control plane** (ECS Fargate, EventBridge, CloudWatch). Each subsystem is a self-contained AWS CDK component with its own `infrastructure.py` defining AWS resources and a `runtime/` folder containing the application code. All components are wired together in a single `component.py` file aligned with the [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/).
 
