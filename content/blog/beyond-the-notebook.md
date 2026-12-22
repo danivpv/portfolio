@@ -3,6 +3,8 @@ canonical_url: https://danivpv.com/blog/beyond-the-notebook
 published: true
 series: ML Engineering
 part: 1
+project: ml-platform
+topics: [ml]
 title: "Beyond the Notebook: The Operational Reality of an Enterprise ML Platform"
 tags: [mlops, aws, mlflow, feast, python]
 date: 2026-07-18

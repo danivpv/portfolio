@@ -20,3 +20,9 @@ A post's diagram must load fast, never shift the page, and look right in both th
 3. **Reference it as `![alt](/blog/<slug>/architecture.svg)`.** `lib/blog-data.ts` reads its width and height, and `DiagramImage` reserves the space with a skeleton. Remote images get no reserved space.
 4. **Draw for the column.** Keep the canvas at most about 1,400 px wide and labels at least 12 px. Prefer two focused panels to one wide diagram, and a legend under the diagram to a sidebar.
 5. **Keep it true to the code.** Draw only what exists at the commit the post links.
+
+# Blog Post Metadata Rules
+
+The landing page's Systems section lists every published post exactly once, grouped under its system. Two frontmatter fields place a post, so a new post needs no code change:
+1. **`project: <id>`** puts the post in that system's series (`id` from `FEATURED_PROJECTS` in `lib/data.ts`), ordered by `part:`. Series longer than three parts fold into "Show N more". A post without a known project appears under "More articles".
+2. **`topics: [ai, ml, devops]`** feeds the topic filter. Ids come from `TOPICS` in `lib/data.ts`; adding a topic means adding one entry there.

@@ -3,6 +3,8 @@ canonical_url: https://danivpv.com/blog/from-cloud-patterns-to-production
 published: true
 series: AI Engineering
 part: 1
+project: finops-agent
+topics: [ai]
 title: "From Cloud Patterns to Production: Building a Bounded FinOps Agent on Amazon Bedrock AgentCore"
 tags: [aws, bedrock, agentcore, cdk, python]
 date: 2026-10-27

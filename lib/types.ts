@@ -51,6 +51,11 @@ export interface BlogPost {
 	tags: string[];
 	canonical_url?: string;
 	cover_image?: string;
+	/** FEATURED_PROJECTS id this post belongs to; its series is ordered by `part`. */
+	project?: string;
+	part?: number;
+	/** TOPICS ids, for the Systems section filter. */
+	topics: string[];
 	summary: string;
 	content: string;
 	readTimeMinutes: number;
@@ -69,12 +74,18 @@ export interface CertificationItem {
 	badgeImage: string;
 }
 
+export interface TopicItem {
+	id: string;
+	label: string;
+}
+
 export interface ProjectItem {
+	/** Posts join this system's series with `project: <id>` in their frontmatter. */
+	id: string;
 	title: string;
 	tagline: string;
 	description: string;
 	tags: string[];
 	liveUrl?: string;
 	githubUrl?: string;
-	blogUrl?: string;
 }

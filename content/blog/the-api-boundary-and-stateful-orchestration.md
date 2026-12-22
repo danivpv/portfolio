@@ -3,6 +3,8 @@ canonical_url: https://danivpv.com/blog/the-api-boundary-and-stateful-orchestrat
 published: true
 series: ML Engineering
 part: 2
+project: ml-platform
+topics: [ml, devops]
 title: "The API Boundary: Enterprise Networking and Stateful ML Orchestration"
 tags: [fastapi, aws, postgres, cdk, python]
 date: 2026-08-05

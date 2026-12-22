@@ -6,6 +6,7 @@ import type {
 	NavItem,
 	ProjectItem,
 	SkillItem,
+	TopicItem,
 } from "./types";
 
 export const NAV_ITEMS: NavItem[] = [
@@ -26,7 +27,7 @@ export const HERO_DATA = {
 	bioHighlight: "Bridging last-mile intelligence",
 	bioSuffix: " with the reliable engineering required to sustain enterprise operations.",
 	ctaText: "Live Demo",
-	ctaLink: "https://main.d1e2bsg3elvnb4.amplifyapp.com/",
+	ctaLink: "https://main.dz5ronnzg5wwo.amplifyapp.com/",
 	secondaryCtaText: "Read Blog",
 	secondaryCtaLink: "#projects",
 };
@@ -466,27 +467,36 @@ export const CERTIFICATIONS: CertificationItem[] = [
 	},
 ];
 
+// Blog topics for the Systems section filter. A post lists its ids in `topics:` frontmatter.
+export const TOPICS: TopicItem[] = [
+	{ id: "ai", label: "AI" },
+	{ id: "ml", label: "ML" },
+	{ id: "devops", label: "DevOps" },
+];
+
+// A post joins a system's series with `project: <id>` in its frontmatter, ordered by `part:`.
 export const FEATURED_PROJECTS: ProjectItem[] = [
 	{
-		title: "Autonomous FinOps Agent",
-		tagline: "Full-Stack GenAI on AWS",
-		description:
-			"Autonomous cloud economics agent built with AWS CDK, Bedrock AgentCore Gateway, and Next.js on Amplify to optimize commitment ROI.",
-		tags: ["AWS Bedrock", "AWS CDK", "Next.js", "FastAPI", "Amplify"],
-		liveUrl: "https://main.d1e2bsg3elvnb4.amplifyapp.com/",
-		blogUrl: "/blog/from-cloud-patterns-to-production",
-		githubUrl: "https://github.com/danivpv/finops-agent",
-	},
-	{
+		id: "ml-platform",
 		title: "Enterprise AutoML Platform",
 		tagline: "Production MLOps Infrastructure",
 		description:
 			"Multi-stack AWS CDK platform isolating Feast (feature store) and MLflow (champion registry) within private VPC subnets with Fargate compute.",
 		tags: ["AWS CDK", "Feast", "MLflow", "VPC Networking", "FastAPI"],
-		blogUrl: "/blog/beyond-the-notebook",
 		githubUrl: "https://github.com/danivpv/ml-platform",
 	},
 	{
+		id: "finops-agent",
+		title: "Autonomous FinOps Agent",
+		tagline: "Full-Stack GenAI on AWS",
+		description:
+			"Autonomous cloud economics agent built with AWS CDK, Bedrock AgentCore Gateway, and Next.js on Amplify to optimize commitment ROI.",
+		tags: ["AWS Bedrock", "AWS CDK", "Next.js", "FastAPI", "Amplify"],
+		liveUrl: "https://main.dz5ronnzg5wwo.amplifyapp.com/",
+		githubUrl: "https://github.com/danivpv/finops-agent",
+	},
+	{
+		id: "arxiv-domain-expert",
 		title: "ArXiv Domain Expert LLM",
 		tagline: "SageMaker Fine-Tuning & Vector Retrieval",
 		description:
