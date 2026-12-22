@@ -210,7 +210,7 @@ export default function MarkdownRenderer({
 	};
 
 	return (
-		<div className="prose dark:prose-invert max-w-none prose-p:font-secondary prose-p:text-text-secondary prose-p:leading-relaxed prose-headings:font-primary prose-a:text-accent prose-a:underline-offset-4 prose-li:text-text-secondary prose-strong:text-text-primary prose-blockquote:border-accent prose-blockquote:bg-accent-subtle prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-hr:border-border-card">
+		<div className="prose dark:prose-invert max-w-none prose-code:before:content-none prose-code:after:content-none prose-p:font-secondary prose-p:text-text-secondary prose-p:leading-relaxed prose-headings:font-primary prose-a:text-accent prose-a:underline-offset-4 prose-li:text-text-secondary prose-strong:text-text-primary prose-blockquote:border-accent prose-blockquote:bg-accent-subtle prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-hr:border-border-card">
 			<ReactMarkdown remarkPlugins={[remarkGfm]} components={components as any}>
 				{content}
 			</ReactMarkdown>

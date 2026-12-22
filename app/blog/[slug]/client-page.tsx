@@ -52,13 +52,13 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
 							</div>
 						</header>
 
-						<main className="relative z-10">
+						<article className="relative z-10">
 							<MarkdownRenderer
 								content={post.content.replace(/^\s*#\s+[^\n]+(?:\r?\n)+/, "")}
 								images={post.images}
 							/>
 							<PostFooter />
-						</main>
+						</article>
 					</div>
 
 					{/* Right Column: Scrollable Table of Contents sticky horizontal to the left group */}

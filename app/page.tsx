@@ -27,7 +27,7 @@ export default function PortfolioSPA() {
 	};
 
 	return (
-		<main className="relative min-h-screen">
+		<div className="relative min-h-screen">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -46,6 +46,6 @@ export default function PortfolioSPA() {
 				<ProjectsSection />
 				<ContactSection />
 			</div>
-		</main>
+		</div>
 	);
 }
