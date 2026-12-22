@@ -430,6 +430,12 @@ export const LOOP_ACADEMIC = [
 	...ACADEMIC_INSTITUTIONS,
 ];
 
+// Blog post footer (components/blog/PostFooter.tsx). The bio wording belongs to the writer.
+export const AUTHOR = {
+	name: "Daniel Iván Parra Verde",
+	bio: "Daniel Iván Parra Verde is an ML Engineer specializing in production AI agents, distributed systems, and ML platforms.",
+};
+
 export const SOCIAL_LINKS = {
 	github: "https://github.com/danivpv",
 	linkedin: "https://linkedin.com/in/danivpv",

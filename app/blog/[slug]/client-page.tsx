@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { LuArrowLeft } from "react-icons/lu";
+import PostFooter from "@/components/blog/PostFooter";
 import TableOfContents, {
 	parseHierarchicalTableOfContents,
 } from "@/components/blog/TableOfContents";
@@ -53,6 +54,7 @@ export default function BlogPostClient({ post }: { post: BlogPost }) {
 
 						<main className="relative z-10">
 							<MarkdownRenderer content={post.content.replace(/^\s*#\s+[^\n]+(?:\r?\n)+/, "")} />
+							<PostFooter />
 						</main>
 					</div>
 
