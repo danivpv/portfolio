@@ -42,14 +42,20 @@ Never hardcode arbitrary palette classes (e.g. `bg-zinc-900` or `text-gray-400`)
 
 | Semantic Class | Light Mode (`:root`) | Dark Mode (`.dark`) | Purpose |
 | :--- | :--- | :--- | :--- |
-| `bg-bg-primary` | `#FAFAFA` (Clean off-white) | `#0A0D14` (Obsidian) | Root page and modal backdrops |
-| `bg-bg-card` | `#FFFFFF` (Card surface) | `rgba(255,255,255,0.015)` | Card, input, button surfaces |
-| `border-border-card` | `#E5E7EB` (Subtle gray) | `rgba(255,255,255,0.06)` | Borders and dividers |
-| `text-text-primary` | `#111827` (Charcoal) | `#F8FAFC` (High-contrast white)| Primary titles and headings |
-| `text-text-secondary` | `#4B5563` (Slate gray) | `#CBD5E1` (Soft slate) | Body copy and descriptions |
-| `text-text-muted` | `#9CA3AF` (Muted gray) | `#64748B` (Muted slate) | Dates, index tags, metadata |
-| `text-accent` / `bg-accent` | `#059669` (Editorial emerald) | `#34D399` (Vibrant emerald)| Primary CTAs and active states |
-| `bg-accent-subtle` | `rgba(16,185,129,0.08)` | `rgba(16,185,129,0.08)` | Hover fills and badge backgrounds |
+| `bg-bg-primary` | `#F8FAFC` (Slate-tinted paper) | `#0A0D14` (Obsidian) | Root page and modal backdrops (`bg-bg-primary/70` as a scrim) |
+| `bg-bg-card` | `#FFFFFF` (Card surface) | `rgba(15,23,42,0.25)` | Card, input, button surfaces; image skeletons |
+| `border-border-card` | `#E2E8F0` (Slate-200) | `rgba(255,255,255,0.07)` | Borders and dividers |
+| `text-text-primary` | `#0F172A` (Slate-900) | `#FFFFFF` | Primary titles and headings |
+| `text-text-secondary` | `#334155` (Slate-700) | `#94A3B8` (Slate-400) | Body copy and descriptions |
+| `text-text-muted` | `#64748B` (Slate-500) | `#64748B` (Slate-500) | Dates, index tags, metadata |
+| `text-accent` / `bg-accent` | `#047857` (Emerald-700) | `#34D399` (Emerald-400) | Primary CTAs and active states |
+| `bg-accent-subtle` | `#ECFDF5` (Emerald-50) | `rgba(52,211,153,0.08)` | Hover fills and badge backgrounds |
+| `text-danger` | `#BE123C` (Rose-700) | `#FB7185` (Rose-400) | Form errors |
+| `shadow-glow` | accent at 15% | accent at 15% | Card and dropdown hover glow |
+| `shadow-glow-strong` | accent at 30% | accent at 30% | Button hover glow |
+| `shadow-glow-portrait` | two-layer emerald glow | soft emerald glow | Hero portrait only |
+
+Other theme variables live in `app/globals.css` and are used through `var()` only where no utility exists: `--orb-1` to `--orb-3` (background orbs) and `--code-*` (blog syntax colors, applied by the `.code-highlight` classes, Atom One Light / Dark). Raw colors appear nowhere else, except in the contact email's inline HTML, which email clients render without CSS variables.
 
 ---
 
