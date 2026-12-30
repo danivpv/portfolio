@@ -26,8 +26,8 @@ export const HERO_DATA = {
 		"Designing production GenAI architectures, autonomous agents, and distributed ML platforms. ",
 	bioHighlight: "Bridging last-mile intelligence",
 	bioSuffix: " with the reliable engineering required to sustain enterprise operations.",
-	ctaText: "Live Demo",
-	ctaLink: "https://main.dz5ronnzg5wwo.amplifyapp.com/",
+	ctaText: "finops.danivpv.com",
+	ctaLink: "https://finops.danivpv.com/",
 	secondaryCtaText: "Read Blog",
 	secondaryCtaLink: "#projects",
 };
@@ -492,7 +492,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
 		description:
 			"Autonomous cloud economics agent built with AWS CDK, Bedrock AgentCore Gateway, and Next.js on Amplify to optimize commitment ROI.",
 		tags: ["AWS Bedrock", "AWS CDK", "Next.js", "FastAPI", "Amplify"],
-		liveUrl: "https://main.dz5ronnzg5wwo.amplifyapp.com/",
+		liveUrl: "https://finops.danivpv.com/",
 		githubUrl: "https://github.com/danivpv/finops-agent",
 	},
 	{

@@ -155,7 +155,7 @@ export default function SystemsExplorer({
 									rel="noopener noreferrer"
 									className={linkClass}
 								>
-									<span>Live Demo</span>
+									<span>{new URL(system.liveUrl).host}</span>
 									<LuExternalLink className="w-3.5 h-3.5" />
 								</a>
 							)}
