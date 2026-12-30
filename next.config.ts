@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
 			},
 			{
 				source: "/resume",
-				destination: "/cv.pdf",
+				destination: "/production_ai_cv.pdf",
 				permanent: true,
 			},
 		];

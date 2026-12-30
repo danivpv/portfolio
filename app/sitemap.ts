@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 		},
 		...blogRoutes,
 		{
-			url: "https://danivpv.com/cv.pdf",
+			url: "https://danivpv.com/production_ai_cv.pdf",
 			lastModified: new Date(),
 			changeFrequency: "monthly",
 			priority: 0.8,
