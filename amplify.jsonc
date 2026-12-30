@@ -1,0 +1,12 @@
+{
+	"name": "portfolio",
+	"env": {
+		"production": {},
+		"preview": {}
+	},
+	"deploy": {
+		"install": "bun install --frozen-lockfile",
+		"build": "bunx @aws-amplifygen3/adapter-nextjs",
+		"output_directory": ".amplify"
+	}
+}

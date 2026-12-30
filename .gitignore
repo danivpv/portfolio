@@ -44,3 +44,4 @@ next-env.d.ts
 
 # Project management
 _*.md
+/.amplify/

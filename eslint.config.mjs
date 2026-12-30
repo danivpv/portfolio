@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
 		"out/**",
 		"build/**",
 		"next-env.d.ts",
+		// Amplify Gen 3 adapter build output
+		".amplify/**",
 	]),
 ]);
 
