@@ -10,8 +10,7 @@
 		"lint": "biome check && eslint"
 	},
 	"dependencies": {
-		"@sendgrid/helpers": "^8.0.0",
-		"@sendgrid/mail": "^8.1.6",
+		"@aws-sdk/client-sesv2": "^3.1199.0",
 		"dayjs": "^1.11.21",
 		"gray-matter": "^4.0.3",
 		"next": "16.2.10",
