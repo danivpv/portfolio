@@ -18,6 +18,16 @@ export async function submitContactMessage(
 	_prevState: ContactFormState,
 	formData: FormData,
 ): Promise<ContactFormState> {
+	const success: ContactFormState = {
+		status: "success",
+		message: "Message received. I will review your note and get back to you shortly.",
+	};
+	// The form's hidden honeypot field: a bot gets the same answer and nothing is sent
+	if (formData.get("hp_field")) {
+		console.warn("[Contact Action] Honeypot field filled in; message dropped.");
+		return success;
+	}
+
 	const rawData = {
 		name: formData.get("name")?.toString() || "",
 		email: formData.get("email")?.toString() || "",
@@ -38,15 +48,14 @@ export async function submitContactMessage(
 	const { name, email, message } = validationResult.data;
 
 	const toEmail = process.env.CONTACT_EMAIL;
+	// Must equal CONTACT_FROM_ADDRESS in the infrastructure repo: the IAM role may send only as that address
+	const fromEmail = process.env.CONTACT_FROM;
 
-	if (!toEmail) {
+	if (!toEmail || !fromEmail) {
 		console.warn(
-			"[Contact Action] CONTACT_EMAIL not configured in environment. Simulating successful submission in development.",
+			"[Contact Action] CONTACT_EMAIL or CONTACT_FROM not configured in environment. Simulating successful submission in development.",
 		);
-		return {
-			status: "success",
-			message: "Message received. I will review your note and get back to you shortly.",
-		};
+		return success;
 	}
 
 	const safeName = escapeHtml(name);
@@ -56,7 +65,7 @@ export async function submitContactMessage(
 	try {
 		await ses.send(
 			new SendEmailCommand({
-				FromEmailAddress: "contact@danivpv.com",
+				FromEmailAddress: fromEmail,
 				Destination: { ToAddresses: [toEmail] },
 				ReplyToAddresses: [email],
 				Content: {
@@ -81,10 +90,7 @@ export async function submitContactMessage(
 			}),
 		);
 
-		return {
-			status: "success",
-			message: "Message received. I will review your note and get back to you shortly.",
-		};
+		return success;
 	} catch (error: unknown) {
 		console.error("[Contact Action] SES error:", error);
 		return {

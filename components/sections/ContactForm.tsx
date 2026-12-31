@@ -50,6 +50,16 @@ export default function ContactForm() {
 
 	return (
 		<form action={formAction} className="space-y-6">
+			{/* Honeypot: hidden from people, filled in by bots; the action drops those. The name
+			    must match no field autofill knows (website, url, company), or real visitors trip it */}
+			<input
+				type="text"
+				name="hp_field"
+				tabIndex={-1}
+				autoComplete="off"
+				aria-hidden="true"
+				className="absolute -left-[9999px] h-0 w-0 opacity-0"
+			/>
 			<div>
 				<label
 					htmlFor="name"
